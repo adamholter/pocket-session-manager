@@ -1,0 +1,24 @@
+{
+  "name": "pocket-session-manager",
+  "version": "1.0.0",
+  "private": false,
+  "scripts": {
+    "dev": "next dev -p 9247",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^14.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.0",
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "autoprefixer": "^10.4.24",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.2.0",
+    "typescript": "^5"
+  }
+}
