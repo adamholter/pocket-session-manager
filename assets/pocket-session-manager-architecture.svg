@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Pocket Session Manager architecture sketch</title>
+  <desc id="desc">A black and white scribbled diagram showing a phone browser talking to a local Mac web app, which can inspect terminal sessions and write to them.</desc>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <g stroke="#111111" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 120 C120 80, 260 80, 310 120 L320 300 C300 340, 100 340, 80 300 Z"/>
+    <path d="M100 155 L285 155"/>
+    <path d="M120 190 L265 190"/>
+    <path d="M120 220 L250 220"/>
+    <path d="M120 250 L230 250"/>
+
+    <path d="M430 90 C500 40, 830 40, 910 95 L920 360 C880 420, 470 420, 430 360 Z"/>
+    <path d="M470 145 L860 145"/>
+    <path d="M470 195 L850 195"/>
+    <path d="M470 245 L835 245"/>
+    <path d="M470 295 L780 295"/>
+
+    <path d="M940 110 C980 70, 1100 70, 1130 110 L1135 285 C1110 330, 980 330, 950 285 Z"/>
+    <path d="M970 155 L1100 155"/>
+    <path d="M970 195 L1085 195"/>
+    <path d="M970 235 L1095 235"/>
+
+    <path d="M690 455 C760 420, 1030 420, 1090 470 L1100 620 C1070 660, 760 660, 700 620 Z"/>
+    <path d="M730 505 L1050 505"/>
+    <path d="M730 550 L1010 550"/>
+    <path d="M730 590 L1030 590"/>
+
+    <path d="M320 220 C360 215, 390 215, 430 220"/>
+    <path d="M385 205 L430 220 L385 235"/>
+
+    <path d="M920 210 C940 210, 945 210, 950 210"/>
+    <path d="M905 195 L950 210 L905 225"/>
+
+    <path d="M900 340 C935 385, 970 425, 1010 460"/>
+    <path d="M980 448 L1010 460 L1001 427"/>
+
+    <path d="M760 420 C750 385, 735 360, 710 335"/>
+    <path d="M692 356 L710 335 L722 364"/>
+  </g>
+  <g fill="#111111" font-family="Comic Sans MS, Chalkboard, Marker Felt, sans-serif">
+    <text x="120" y="110" font-size="34">phone browser</text>
+    <text x="120" y="290" font-size="28">log in</text>
+    <text x="120" y="325" font-size="28">tap refresh</text>
+
+    <text x="505" y="105" font-size="40">Pocket Session Manager</text>
+    <text x="495" y="175" font-size="28">lists live codex + claude sessions</text>
+    <text x="495" y="225" font-size="28">starts a fresh Terminal tab</text>
+    <text x="495" y="275" font-size="28">sends text into /dev/tty</text>
+    <text x="495" y="325" font-size="28">kills stuck runs</text>
+
+    <text x="970" y="105" font-size="30">Terminal</text>
+    <text x="975" y="185" font-size="24">codex</text>
+    <text x="975" y="225" font-size="24">claude</text>
+    <text x="975" y="265" font-size="24">tty sessions</text>
+
+    <text x="745" y="485" font-size="32">same Mac only</text>
+    <text x="740" y="535" font-size="25">keep it private</text>
+    <text x="740" y="575" font-size="25">LAN, VPN, or Tailscale</text>
+    <text x="740" y="615" font-size="25">not Vercel</text>
+
+    <text x="348" y="200" font-size="24">HTTPS</text>
+    <text x="930" y="198" font-size="22">AppleScript</text>
+    <text x="930" y="368" font-size="22">trusted local control</text>
+  </g>
+</svg>

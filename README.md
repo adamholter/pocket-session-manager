@@ -1,10 +1,20 @@
 # Pocket Session Manager
 
-Run Codex and Claude Code from your phone without remoting into your whole desktop.
+Text your AI terminals from your phone.
 
-Pocket Session Manager is a tiny mobile-first web app that runs on the same Mac as your AI terminals. It can list active `codex` and `claude` TTY sessions, start a fresh Terminal tab in a chosen project, kill a stuck run, and send text directly into the session.
+Pocket Session Manager is a small mobile-first web app that runs on the same Mac as your AI terminals. It can list active `codex` and `claude` TTY sessions, start a fresh Terminal tab in a chosen project, kill a stuck run, and send text directly into the session.
 
 ![Pocket Session Manager login screen](./assets/pocket-session-manager-login.png)
+
+![Pocket Session Manager architecture sketch](./assets/pocket-session-manager-architecture.svg)
+
+## At a glance
+
+- runs on the same Mac as your `codex` and `claude` sessions
+- gives your phone a narrow control surface instead of full remote desktop
+- starts Terminal tabs, lists live TTY sessions, sends text, and kills wedged runs
+- keeps auth intentionally simple so the repo is easy to adapt
+- is best kept on a private network, Tailscale, or behind a stronger proxy auth layer
 
 ## Why this is useful
 
@@ -66,6 +76,18 @@ Keep this private.
 - better remote access: put it behind Tailscale, a VPN, or another private tunnel
 - not recommended: exposing it directly to the public internet with only the built-in password check
 
+## How it works
+
+The app stays narrow on purpose:
+
+- the browser talks only to the local Next.js server
+- the server enumerates real TTY-backed `codex` and `claude` processes on that Mac
+- starting a session opens a new macOS Terminal tab with AppleScript
+- sending a message writes directly into `/dev/<tty>` for the selected session
+- killing a session sends a local process signal to that session's PID
+
+This is why the repo is useful for private operator workflows and a poor fit for stateless hosting.
+
 ## How to use it
 
 1. Open the app on your phone or laptop browser.
@@ -79,6 +101,7 @@ Keep this private.
 - The app never ships your session list to any third-party API.
 - The server must be treated as trusted because it can open Terminal tabs and write to live TTY devices.
 - Authentication is deliberately simple so people can adapt it quickly. If you expose this outside a private network, add a stronger auth layer in front of it.
+- Review [`SECURITY.md`](./SECURITY.md) before exposing it beyond your own machine or LAN.
 
 ## Repo structure
 
@@ -91,6 +114,14 @@ Keep this private.
 - add project presets instead of freeform paths
 - restrict allowed directories
 - replace password auth with your SSO or reverse-proxy auth
+
+## Share notes
+
+This public repo keeps the useful part of the workflow while removing personal machine state:
+
+- no API keys, OAuth tokens, cookies, shell history, or session transcripts
+- no private synced notes or browser-profile data
+- no hard-coded personal project paths beyond generic examples like `~/Projects/my-app`
 
 ## License
 
