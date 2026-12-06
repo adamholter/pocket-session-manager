@@ -19,6 +19,9 @@ export const POST = withAuth(async (
 
     if (id.startsWith('tty-')) {
       const pid = id.replace('tty-', '');
+      if (!/^\d+$/.test(pid)) {
+        return NextResponse.json({ error: 'Invalid session ID' }, { status: 400 });
+      }
 
       // Get the TTY device for this process
       const { stdout: ttyOutput } = await execAsync(`ps -p ${pid} -o tty=`);

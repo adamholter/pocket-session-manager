@@ -15,6 +15,9 @@ export const DELETE = withAuth(async (
     if (id.startsWith('tty-')) {
       // Kill TTY session by PID
       const pid = id.replace('tty-', '');
+      if (!/^\d+$/.test(pid)) {
+        return NextResponse.json({ error: 'Invalid session ID' }, { status: 400 });
+      }
       await execAsync(`kill ${pid} 2>/dev/null || true`);
     } else {
       return NextResponse.json({ error: 'Invalid session ID' }, { status: 400 });

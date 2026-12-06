@@ -20,12 +20,16 @@ export const POST = withAuth(async (request: NextRequest) => {
     // Use osascript to open a new Terminal tab with the command
     const cmd = type === 'codex' ? 'codex' : 'claude';
 
+    // Quote the path for the shell, then escape it for the AppleScript string literal.
+    const shellQuoted = `'${String(expandedProject).replace(/'/g, "'\\''")}'`;
+    const appleQuoted = shellQuoted.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
     const appleScript = `
       tell application "Terminal"
         activate
         tell application "System Events" to keystroke "t" using command down
         delay 0.5
-        do script "cd ${expandedProject} && ${cmd}" in front window
+        do script "cd ${appleQuoted} && ${cmd}" in front window
       end tell
     `;
 
